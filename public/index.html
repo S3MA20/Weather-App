@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Skyline — City weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="weather-bg" class="weather-bg weather-bg--default" aria-hidden="true"></div>
+    <div id="weather-effects" class="weather-effects" aria-hidden="true"></div>
+    <div class="weather-scrim" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">API · Open-Meteo data</p>
+        <h1>How’s the weather?</h1>
+        <p class="lede">Search any city, pick a match, and see current conditions plus a 7-day outlook.</p>
+      </header>
+
+      <section class="search-panel" aria-label="City search">
+        <div class="search-row">
+          <label class="sr-only" for="city-input">City name</label>
+          <input
+            id="city-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Try Paris, Tokyo, São Paulo…"
+            spellcheck="false"
+          />
+          <button type="button" id="search-btn" class="btn primary">Search</button>
+        </div>
+        <ul id="suggestions" class="suggestions hidden" role="listbox" aria-label="Matching cities"></ul>
+        <p id="search-hint" class="hint">Type at least 2 characters. Results come from your server’s <code>/api/search</code>.</p>
+      </section>
+
+      <section id="weather-section" class="weather hidden" aria-live="polite">
+        <div class="location-bar">
+          <h2 id="place-title">—</h2>
+          <p id="place-sub" class="muted"></p>
+        </div>
+
+        <article class="current-card">
+          <div class="current-main">
+            <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
+            <div class="temp-block">
+              <p id="summary" class="summary">—</p>
+              <p id="temp" class="temp">—°</p>
+              <p id="feels" class="feels muted">Feels like —°</p>
+            </div>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt>Humidity</dt>
+              <dd id="humidity">—</dd>
+            </div>
+            <div>
+              <dt>Wind</dt>
+              <dd id="wind">—</dd>
+            </div>
+            <div>
+              <dt>Local time</dt>
+              <dd id="obs-time">—</dd>
+            </div>
+          </dl>
+        </article>
+
+        <h3 class="forecast-title">Next 7 days</h3>
+        <ul id="forecast" class="forecast"></ul>
+      </section>
+
+      <p id="error" class="error hidden" role="alert"></p>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
